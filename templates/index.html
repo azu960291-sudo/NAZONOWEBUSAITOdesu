@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ghost Whisperer</title>
+    
+    <!-- Sci-Fi Fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Background effect container -->
+    <div id="background-effects"></div>
+
+    <div class="container">
+        <header class="main-header">
+            <h1 class="glitch" data-text="GHOST WHISPERER">GHOST WHISPERER</h1>
+            <p class="subtitle">AIが、モノの心の声を聴く。</p>
+        </header>
+
+        <section class="instructions">
+            <h2>使い方</h2>
+            <ol>
+                <li>下の "ANALYZE" ボタンをクリックして、画像ファイルを選択します。</li>
+                <li>AIが画像をスキャンし、中のオブジェクトを認識します。</li>
+                <li>オブジェクトたちの「心の声」が、すぐ下に表示されます。</li>
+            </ol>
+        </section>
+
+        <main>
+            <div id="upload-area">
+                <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
+                <label for="image-upload-input" class="upload-label">
+                    <div class="upload-button">
+                        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                        <span>A N A L Y Z E</span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Scanning animation placeholder -->
+            <div id="scanner-container" class="hidden">
+                <div class="scanner-box">
+                    <div class="scanner-line"></div>
+                    <p>SCANNING ENTITY...</p>
+                </div>
+            </div>
+
+            <!-- Results will be injected here -->
+            <div id="results-container"></div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Synthetic Consciousness Project</p>
+        </footer>
+    </div>
+
+    <!-- Main script, deferred for performance -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
