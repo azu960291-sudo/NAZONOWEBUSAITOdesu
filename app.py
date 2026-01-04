@@ -63,6 +63,12 @@ def analyze_image():
         # Create an image object from the bytes
         img = Image.open(io.BytesIO(image_bytes))
 
+        # --- Add image resizing to reduce memory usage ---
+        # The Gemini vision model works well with smaller images, and this
+        # prevents out-of-memory errors on free hosting tiers.
+        img.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+        # --- End of resizing ---
+
         # Send the image and the prompt to Gemini
         response = model.generate_content([SYSTEM_PROMPT, img])
         
